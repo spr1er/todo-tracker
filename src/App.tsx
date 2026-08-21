@@ -1,11 +1,20 @@
-import "./App.css";
+import { Route, Routes } from 'react-router';
 
-function App() {
+import AppLayout from '@/components/layout/AppLayout';
+import DashboardPage from '@/pages/DashboardPage';
+import ActivitiesPage from '@/pages/ActivitiesPage';
+import StatisticsPage from '@/pages/StatisticsPage';
+
+const App = () => {
   return (
-    <>
-      <h1 className="text-3xl font-bold underline text-amber-300">Hello</h1>
-    </>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<DashboardPage />}></Route>
+        <Route path="/activities" element={<ActivitiesPage />}></Route>
+        <Route path="/statistics" element={<StatisticsPage />}></Route>
+      </Route>
+    </Routes>
   );
-}
+};
 
 export default App;
